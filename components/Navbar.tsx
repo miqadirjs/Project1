@@ -2,7 +2,11 @@ import React, { useState, useEffect } from 'react';
 import { Menu, X, Sparkles } from 'lucide-react';
 import { gsap } from 'gsap';
 
-const Navbar: React.FC = () => {
+interface NavbarProps {
+  onOpenBooking: () => void;
+}
+
+const Navbar: React.FC<NavbarProps> = ({ onOpenBooking }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -57,7 +61,10 @@ const Navbar: React.FC = () => {
                 <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-lumina-pink to-lumina-blue group-hover:w-full transition-all duration-300"></span>
               </a>
             ))}
-            <button className="px-6 py-2.5 rounded-full bg-slate-900 text-white font-medium hover:bg-slate-800 transform hover:scale-105 transition-all duration-300 shadow-lg hover:shadow-xl">
+            <button 
+              onClick={onOpenBooking}
+              className="px-6 py-2.5 rounded-full bg-slate-900 text-white font-medium hover:bg-slate-800 transform hover:scale-105 transition-all duration-300 shadow-lg hover:shadow-xl"
+            >
               Book Now
             </button>
           </div>
@@ -84,7 +91,10 @@ const Navbar: React.FC = () => {
               {link.name}
             </a>
           ))}
-          <button className="mobile-menu-item w-full py-4 mt-4 rounded-xl bg-gradient-to-r from-lumina-pink to-lumina-purple text-white font-bold text-lg shadow-lg">
+          <button 
+            onClick={() => { setIsOpen(false); onOpenBooking(); }}
+            className="mobile-menu-item w-full py-4 mt-4 rounded-xl bg-gradient-to-r from-lumina-pink to-lumina-purple text-white font-bold text-lg shadow-lg"
+          >
             Book Appointment
           </button>
         </div>

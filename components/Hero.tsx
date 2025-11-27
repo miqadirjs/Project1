@@ -13,7 +13,11 @@ const quickServices = [
   { name: "Body", icon: Fingerprint },
 ];
 
-const Hero: React.FC = () => {
+interface HeroProps {
+  onOpenBooking: () => void;
+}
+
+const Hero: React.FC<HeroProps> = ({ onOpenBooking }) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
   const subtitleRef = useRef<HTMLParagraphElement>(null);
@@ -156,7 +160,10 @@ const Hero: React.FC = () => {
             </p>
             
             <div className="flex flex-col sm:flex-row gap-4 hero-btn">
-              <button className="px-8 py-4 bg-slate-900 text-white rounded-full font-medium hover:bg-slate-800 transition-all shadow-lg hover:shadow-xl hover:-translate-y-1 flex items-center justify-center space-x-2 group">
+              <button 
+                onClick={onOpenBooking}
+                className="px-8 py-4 bg-slate-900 text-white rounded-full font-medium hover:bg-slate-800 transition-all shadow-lg hover:shadow-xl hover:-translate-y-1 flex items-center justify-center space-x-2 group"
+              >
                 <span>Book Consultation</span>
                 <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
               </button>
